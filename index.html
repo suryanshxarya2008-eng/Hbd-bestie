@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Bestie! 💖</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffe6f2;
+            text-align: center;
+            color: #4a4a4a;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+        
+        /* Unique Feature: Floating Hearts/Stars */
+        .heart {
+            position: absolute;
+            color: rgba(255, 77, 148, 0.25);
+            font-size: 22px;
+            animation: float 6s linear infinite;
+            bottom: -20px;
+            z-index: 0;
+            pointer-events: none;
+        }
+        @keyframes float {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(360deg); opacity: 0; }
+        }
+        
+        .container {
+            max-width: 450px;
+            width: 100%;
+            background: white;
+            padding: 25px;
+            border-radius: 24px;
+            box-shadow: 0 10px 30px rgba(255, 77, 148, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+        h1 { color: #ff4d94; font-size: 24px; margin-bottom: 5px; }
+        .sub-title { color: #ff85a2; font-weight: bold; margin-bottom: 15px; font-size: 16px; }
+        p { color: #777; font-size: 14px; }
+        
+        /* Live Countdown Box */
+        .countdown-box {
+            background: #fff0f5;
+            padding: 12px;
+            border-radius: 16px;
+            margin-bottom: 20px;
+            border: 1px solid #ffb3d9;
+        }
+        .timer { font-size: 20px; font-weight: bold; color: #ff4d94; margin-top: 5px; letter-spacing: 1px; }
+
+        /* Grid and Cards */
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 25px 0; }
+        .card {
+            background: #fff0f5;
+            padding: 15px;
+            border-radius: 16px;
+            cursor: pointer;
+            border: 2px dashed #ffb3d9;
+            font-weight: bold;
+            font-size: 14px;
+            transition: all 0.4s ease;
+            height: 120px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ff4d94;
+        }
+        .card.revealed {
+            background: #ff4d94;
+            color: white;
+            border-style: solid;
+            border-color: #ff4d94;
+            font-size: 13px;
+            font-weight: normal;
+        }
+        
+        /* Buttons */
+        button {
+            background: #ff4d94;
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-size: 15px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: bold;
+            margin-top: 15px;
+            box-shadow: 0 4px 10px rgba(255, 77, 148, 0.3);
+            transition: 0.3s;
+        }
+        button:hover { background: #e0367a; transform: translateY(-2px); }
+        .hidden { display: none; }
+        
+        /* Candle Section */
+        .flame { font-size: 35px; transition: opacity 0.6s ease; margin-bottom: -10px; }
+        .flame.off { opacity: 0; }
+        .cake { font-size: 60px; margin-bottom: 15px; }
+        
+        /* Gift Section */
+        .gift-box { font-size: 70px; cursor: pointer; transition: transform 0.3s; display: inline-block; }
+        .gift-box:hover { transform: scale(1.1); }
+        .letter {
+            margin-top: 20px;
+            background: #fff0f5;
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 5px solid #ff4d94;
+            text-align: left;
+            animation: fadeIn 0.5s ease-in;
+            line-height: 1.6;
+        }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- STEP 1: BEST FRIEND STORY CARDS -->
+        <div id="step1">
+            <h1>Happy Birthday Month! 🎂</h1>
+            <div class="sub-title">To My Best Friend 🫂💖</div>
+            
+            <!-- Live Countdown to June 29 -->
+            <div class="countdown-box">
+                <p style="margin:0; font-size:12px; text-transform: uppercase; font-weight:bold; color:#777;">Countdown to June 29 ⏳</p>
+                <div id="countdown" class="timer">Loading...</div>
+            </div>
+
+            <p>Cards par tap karke dekho ✨</p>
+            <div class="grid">
+                <div class="card" onclick="reveal(this, '29 June ko ek angel paida hui thi, jo aaj meri sabse pakki best friend hai! 🧚‍♀️✨')">Tap to reveal ✨</div>
+                <div class="card" onclick="reveal(this, 'Mera din kitna bhi bekar ho, tere sath faltu bakwas karke sab sahi ho jata hai! 😂❤️')">Tap to reveal ✨</div>
+                <div class="card" onclick="reveal(this, 'Gussa dilane mein tu number 1 hai, par tere jaisa dildar dost milna impossible hai! 🥇🤫')">Tap to reveal ✨</div>
+                <div class="card" onclick="reveal(this, 'Always remember, life mein chahe jo ho jaye, tera ye best friend hamesha tere sath khada hai! 🫂🛡️')">Tap to reveal ✨</div>
+            </div>
+            <button id="nextBtn" class="hidden" onclick="goStep2()">Continue the Magic ✨</button>
+        </div>
+
+        <!-- STEP 2: BLOW CANDLE -->
+        <div id="step2" class="hidden">
+            <h1>Blow the Candle 🎂</h1>
+            <p>Hamari dosti ke liye ek special wish mango!</p>
+            <div id="flame" class="flame">🔥</div>
+            <div class="cake">🎂</div>
+            <button onclick="blowCandle()">Tap to Blow Candle 🌬️</button>
+        </div>
+
+        <!-- STEP 3: OPEN GIFT / LETTER -->
+        <div id="step3" class="hidden">
+            <h1>Open Your Gift! 🎁</h1>
+            <p>Box par tap karke apna birthday letter kholo</p>
+            <div id="gift" class="gift-box" onclick="openGift()">🎁</div>
+            
+            <div id="letter" class="hidden letter">
+                <h3 style="color:#ff4d94; margin-top:0;">Happy Birthday, Bestie! 🎉</h3>
+                <p>29 June officially saal ka sabse best din hai kyunki is din tum is duniya mein aayi thi.</p>
+                <p>Ek best friend se badhkar tum meri sabse badi support system ho. Tumhare sath bitaya har ek moment aur saari lambi baatein mere liye bohot keemti hain.</p>
+                <p>I hope ye saal tumhare liye dher saari khushiyan lekar aaye aur hamari dosti aise hi hamesha pakki rahe! 💫</p>
+                <p style="text-align: right; font-weight: bold; margin-bottom: 0; color: #ff4d94;">Tera Best Friend 🤝</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Feature: Floating Hearts Generator
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerText = ['❤️', '💖', '✨', '🌸', '💫'][Math.floor(Math.random() * 5)];
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 6000);
+        }
+        setInterval(createHeart, 400);
+
+        // Feature: Live Countdown to June 29
+        function updateCountdown() {
+            const now = new Date();
+            let targetYear = now.getFullYear();
+            let targetDate = new Date(`June 29, ${targetYear} 00:00:00`);
+            
+            if (now > targetDate) {
+                targetDate = new Date(`June 29, ${targetYear + 1} 00:00:00`);
+            }
+            
+            const diff = targetDate - now;
+            
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+            
+            if (now.getMonth() === 5 && now.getDate() === 29) {
+                document.getElementById('countdown').innerText = "🥳 IT'S YOUR DAY! HAPPY BIRTHDAY! 🥳";
+            } else {
+                document.getElementById('countdown').innerText = `${days}d ${hours}h ${minutes}m ${seconds}s`;
+            }
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        let cardsFlipped = 0;
+        function reveal(card, message) {
+            if (!card.classList.contains('revealed')) {
+                card.innerText = message;
+                card.classList.add('revealed');
+                cardsFlipped++;
+                if (cardsFlipped === 4) {
+                    document.getElementById('nextBtn').classList.remove('hidden');
+                }
+            }
+        }
+
+        function goStep2() {
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.remove('hidden');
+        }
+
+        function blowCandle() {
+            document.getElementById('flame').classList.add('off');
+            setTimeout(() => {
+                alert("✨ Best Friend's Secret Wish Saved! ✨");
+                document.getElementById('step2').classList.add('hidden');
+                document.getElementById('step3').classList.remove('hidden');
+            }, 600);
+        }
+
+        function openGift() {
+            document.getElementById('gift').style.display = 'none';
+            document.getElementById('letter').classList.remove('hidden');
+        }
+    </script>
+</body>
+</html>
